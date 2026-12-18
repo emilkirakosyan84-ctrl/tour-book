@@ -1,0 +1,126 @@
+<section class="home-hero">
+  <div class="home-content home-intro">
+    <svg class="zigzag" viewBox="0 0 84 19" fill="none" aria-hidden="true"><path d="M2 16 10 3l8 13 8-13 8 13 8-13 8 13 8-13 8 13 8-13 8 13" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <h1>No matter where<br> you’re going to, we’ll<br> take you there</h1>
+    <form class="hero-search" [formGroup]="search" (ngSubmit)="findTours()">
+      <input appTrim formControlName="where" placeholder="Where to?" aria-label="Where to?">
+      <select formControlName="type" aria-label="Travel type">
+        <option value="">Travel Type</option><option>Nature</option><option>City</option><option>Honeymoon</option>
+      </select>
+      <select formControlName="duration" aria-label="Duration">
+        <option value="">Duration</option><option value="short">Up to 7 days</option><option value="long">8+ days</option>
+      </select>
+      <button class="button" type="submit">Submit</button>
+    </form>
+    <div class="social-proof">
+      <div class="avatars" aria-hidden="true">
+        @for (person of [1, 2, 3, 4, 5, 6]; track person) {
+          <img [src]="images + 'person' + person + '.png'" alt="">
+        }
+        <span>+</span>
+      </div>
+      <span>2,500 people booked Tomorrowland Event in last 24 hours</span>
+    </div>
+  </div>
+  <a class="scroll-mark" href="#services">Scroll</a>
+  <span class="hero-indicators" aria-hidden="true"><i></i><i></i><i></i></span>
+</section>
+
+<div class="partners" aria-label="Travel partners">
+  @for (partner of partners; track partner) {
+    <img [src]="images + partner + '.png'" [alt]="partner">
+  }
+</div>
+
+<section class="wrap section-pad centered" id="services">
+  <p class="eyebrow">Category</p>
+  <h2>We Offer Best Services</h2>
+  <div class="services">
+    @for (service of services; track service.name) {
+      <article>
+        <img [src]="images + service.image + '.png'" alt="" loading="lazy">
+        <h3>{{ service.name }}</h3>
+        <p>Sunt qui repellat saepe quo velit aperiam id aliquam placeat.</p>
+      </article>
+    }
+  </div>
+</section>
+
+@if (!backdrop()) {
+  <section class="wrap split section-pad">
+    <div class="honeymoon-art">
+      <img class="arch-photo" [src]="images + 'honeymoon.jpg'" alt="Couple on a tropical beach" loading="lazy">
+      <img class="float-one" [src]="images + 'promo2.jpg'" alt="" loading="lazy">
+      <img class="float-two" [src]="images + 'couple.jpg'" alt="" loading="lazy">
+    </div>
+    <div class="split-copy">
+      <p class="eyebrow">Honeymoon Specials</p>
+      <h2>Our Romantic Tropical Destinations</h2>
+      <p>{{ copy }}</p>
+      <a class="button" routerLink="/packages" [queryParams]="{ type: 'Honeymoon' }">View Packages</a>
+    </div>
+  </section>
+
+  <section class="wrap split section-pad">
+    <div class="split-copy">
+      <p class="eyebrow mixed-case">Fast & Easy</p>
+      <h2>Get Your Favourite<br> Resort Bookings</h2>
+      <div class="booking-steps">
+        @for (step of steps; track step.title) {
+          <div><span class="step-icon"><svg class="icon"><use [attr.href]="'#' + step.icon"/></svg></span>
+            <p><strong>{{ step.title }}</strong><br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna, tortor tempus.</p></div>
+        }
+      </div>
+    </div>
+    <div class="trip-art">
+      <img class="trip-plane" [src]="images + 'footer.png'" alt="" loading="lazy">
+      <article class="trip-preview">
+        <img [src]="images + 'europe.jpg'" alt="Resort overlooking the sea" loading="lazy">
+        <h3>Trip to Hawaii</h3><p>14–29 June | by Ari Martin</p>
+        <p>♧　♧　✈</p><p>60 people are interested ♡</p>
+      </article>
+      <div class="trip-badge"><span>Ongoing</span><strong>Trip to Rome</strong><small>40% completed</small><progress max="100" value="40">40%</progress></div>
+    </div>
+  </section>
+
+  <section class="holiday-banner"><div class="home-content"><h2>Let’s Make Your<br> Next Holiday Amazing</h2></div></section>
+
+  <section class="wrap europe-promo section-pad">
+    <div class="split-copy"><p class="eyebrow">Promotion</p><h2>We Provide You Best<br> Europe Sightseeing Tours</h2>
+      <p>{{ copy }}</p><a class="button" routerLink="/packages">View Packages</a></div>
+    <img class="arch-photo paris-photo" [src]="images + 'paris.jpg'" alt="Eiffel Tower, Paris" loading="lazy">
+    <div class="city-row">
+      @for (city of cities; track city.name) {
+        <a routerLink="/packages" [queryParams]="{ type: 'City' }" [attr.aria-label]="'View city packages: ' + city.name">
+          <img [src]="images + city.photo" [alt]="city.name" loading="lazy"><span>${{ city.price }}</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="explore" aria-label="Explore packages">
+    @for (type of ['Nature', 'City']; track type) {
+      <div [class]="type === 'Nature' ? 'explore-nature' : 'explore-city'"><p class="eyebrow">Promotion</p>
+        <h2>Explore {{ type === 'City' ? 'Cities' : type }}</h2>
+        <a class="button outline" routerLink="/packages" [queryParams]="{ type: type }">View Packages</a></div>
+    }
+  </section>
+
+  <section class="wrap section-pad trending">
+    <div class="centered"><p class="eyebrow">Trendy</p><h2>Our Trending Tour<br> Packages</h2></div>
+    <div class="featured">
+      @for (item of featured; track item.tour.id) {
+        <article>
+          <img class="featured-photo" [src]="images + item.image" [alt]="item.tour.name" loading="lazy">
+          <img class="featured-flag" [src]="images + item.flag" alt="" loading="lazy">
+          <p class="muted"><svg class="icon"><use href="#calendar"/></svg> {{ item.tour.days }} Days　 <svg class="icon"><use href="#people"/></svg> 25 People Going</p>
+          <h3>{{ item.tour.name }} <span class="stars" aria-label="5 stars">★★★★★</span></h3>
+          <p class="muted"><svg class="icon"><use href="#pin"/></svg> {{ item.place }}</p>
+          <p class="price">{{ item.price.toLocaleString('en-US') }} $ <del>1,200 $</del></p>
+          <p>{{ copy }}</p><a class="button" [routerLink]="['/packages', item.tour.id]">Explore Now</a>
+        </article>
+      }
+    </div>
+  </section>
+  <app-testimonials />
+}
